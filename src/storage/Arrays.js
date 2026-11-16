@@ -1,0 +1,21 @@
+export const neighborhoods = [
+  "Austinville",
+  "Browns Store",
+  "Buck",
+  "Cana",
+  "Cliffview",
+  "Corinth",
+  "Crooked Oak",
+  "Dugspur",
+  "Fancy Gap",
+  "Five Forks",
+  "Gladesboro",
+  "Hillsville",
+  "Lambsburg",
+  "Laurel Fork",
+  "Liberty Hill",
+  "Oak Grove",
+  "Pipers Gap",
+  "Sylvatus",
+  "Woodlawn"
+];

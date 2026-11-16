@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/*
+VADEMS logo colors
+V #08A7DF
+A #0183BF
+DEMS #103255
+
+Gray text on bottom #747376
+*/
+
+@import "tailwindcss";
+
+.gabarito-500 > {
+  font-family: "Gabarito", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+@theme {
+  --font-sans: "Gabarito", ui-sans-serif, system-ui, sans-serif;
+}
+
+.courthouse-bg {
+  position: relative;
+  isolation: isolate;
+}
+
+html::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/src/assets/ccdems-oldcourthouse.jpg");
+  background-size: stretch;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.2;
+  z-index: -1;
+}
+
+.navlink.is.active {
+  text-decoration: none;
+}
