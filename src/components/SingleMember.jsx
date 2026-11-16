@@ -6,7 +6,8 @@ import {
   ZipSpan,
   PhoneSpan,
   EmailSpan,
-  OTitleSpan
+  OTitleSpan,
+  ViewMembersOfficerCN
 } from "../storage/Strings.js";
 
 import "tailwindcss";
@@ -24,7 +25,7 @@ export function SingleMember({ member }) {
     { value: otitle, className: OTitleSpan }
   ];
   return (
-    <li>
+    <li className={otitle && ViewMembersOfficerCN}>
       {values.map((field, index) => (
         <span key={index} className={field.className}>
           {field.value}

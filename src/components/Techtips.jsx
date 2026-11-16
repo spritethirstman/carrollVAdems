@@ -5,7 +5,8 @@ export function Techtips() {
     "'Ctrl + C' copies the highlighted selection to the clipboard, 'Ctrl + V pastes it at the cursor.",
     "Make a mistake? Try Undo, Ctrl + Z.",
     "Strange computer problem? Try restarting the app/device. Be sure to save first if you can.",
-    "Don't know how to do something? There's probably a YouTube tutorial."
+    "Don't know how to do something? There's probably a YouTube tutorial.",
+    "Ctrl + A quickly selects everything on the document/page."
   ];
 
   function ArrayRandomizer(number) {
