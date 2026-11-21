@@ -4,6 +4,7 @@ import { SingleMember } from "../components/SingleMember";
 import { Header } from "../components/Header.jsx";
 
 import {
+  ViewMembersHeadlineh6CN,
   ViewMembersHeadlineFirstSpanCN,
   ViewMembersHeadlineLastSpanCN,
   ViewMembersHeadlineStreetSpanCN,
@@ -29,6 +30,7 @@ export function ViewMembers() {
         }
         const data = await response.json();
         setMembers(data);
+        console.log(data);
       } catch (error) {
         console.error(error);
       }
@@ -40,6 +42,7 @@ export function ViewMembers() {
   return (
     <>
       <Header />
+      <h6 className={ViewMembersHeadlineh6CN}>Officers are blue.</h6>
       <div className="ViewMembersPageCN">
         <span className={ViewMembersHeadlineLastSpanCN}>Last</span>
         <span className={ViewMembersHeadlineFirstSpanCN}>First</span>

@@ -14,7 +14,6 @@ function Input({ labelnm, type, placeholder, autocomplete }) {
         name={labelnm}
         id={labelnm}
         onChange={handleMemberFormChange}
-        // uncontrolled input
         value={formData[labelnm]}
         autoComplete={autocomplete}
         placeholder={placeholder}

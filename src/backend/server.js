@@ -17,8 +17,9 @@ app.get("/api/members", async (req, res) => {
     res.status(500).json({ error: "ERROR ERROR ERROR!!!" });
   }
 });
-app.post("/api/members", async (req, res) => {
-  const { first: fname, last: lname, street, city, zip, email, phone } = req.body;
+app.post("/api/addmember", async (req, res) => {
+  const { first: fname, last: lname, street, city, zip, email, phone: fone } = req.body;
+  const phone = "+1" + fone;
   try {
     const result = await pool.query(
       `

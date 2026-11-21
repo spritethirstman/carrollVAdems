@@ -52,7 +52,7 @@ function App() {
               <Input labelnm="zip" placeholder="20500" type="text" />
             </InputContainer>
             <InputContainer heading="Contact">
-              <Input type="tel" labelnm="phone" placeholder="(###)###-####" autocomplete="tel" />
+              <Input type="tel" labelnm="phone" placeholder="10 digits" autocomplete="tel" />
               <Input
                 type="email"
                 labelnm="email"
