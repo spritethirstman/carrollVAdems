@@ -7,6 +7,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   base: "./",
   build: {
-    manifest: true
+    manifest: true,
+    outDir: "../dist",
+    emptyOutDir: true
   }
 });

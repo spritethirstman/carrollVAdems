@@ -117,7 +117,7 @@ export function RequestDetails() {
         const response = plusRequestHistory(canceledRequest);
         if (response) {
           await deleteRequest(canceledRequest.requestid);
-          navigate("/viewrequests");
+          navigate("/");
         }
       }
     } catch (error) {

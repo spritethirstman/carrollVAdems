@@ -1,0 +1,23 @@
+{
+  "index.html": {
+    "file": "assets/index-DOx-5Hnp.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "css": [
+      "assets/index-B18u-AEo.css"
+    ],
+    "assets": [
+      "assets/checkmark-DfjkFvv0.png",
+      "assets/oldcourthouse-DhbPqtkB.jpg"
+    ]
+  },
+  "src/assets/checkmark.png": {
+    "file": "assets/checkmark-DfjkFvv0.png",
+    "src": "src/assets/checkmark.png"
+  },
+  "src/assets/oldcourthouse.jpg": {
+    "file": "assets/oldcourthouse-DhbPqtkB.jpg",
+    "src": "src/assets/oldcourthouse.jpg"
+  }
+}

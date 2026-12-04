@@ -34,7 +34,7 @@ export function MakeRequest() {
     e.preventDefault();
     try {
       const result = await makeRequest(request);
-      navigate("/viewrequests");
+      navigate("/");
       resetRequest();
     } catch (error) {
       console.log("makerequest.jsx handlesubmit");

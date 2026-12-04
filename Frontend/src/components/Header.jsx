@@ -25,7 +25,7 @@ export function Header() {
               </NavLink>
             </li>
             <li>
-              <NavLink to="/viewrequests" className={navlinkcn}>
+              <NavLink to="/" className={navlinkcn}>
                 View Requests
               </NavLink>
             </li>
