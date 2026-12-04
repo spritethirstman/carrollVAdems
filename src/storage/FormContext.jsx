@@ -3,29 +3,113 @@ import { createContext, useContext, useState } from "react";
 const FormContext = createContext(null);
 
 export function FormProvider({ children }) {
-  const [formData, setFormData] = useState({
-    first: "",
-    last: "",
+  const [adminData, setAdminData] = useState({
+    member: {
+      memberid: 0,
+      fname: "",
+      lname: "",
+      street: "",
+      city: "",
+      zip: "",
+      email: "",
+      phone: "",
+      officer: false,
+      otitle: null
+    },
+    details: {
+      editing: false,
+      deletion: false,
+      detailsPage: false
+    },
+    request: {
+      memberid: 0,
+      requested: "",
+      fname: "",
+      lname: "",
+      street: "",
+      city: "",
+      zip: "",
+      hood: "",
+      email: "",
+      phone: "",
+      mailinglist: false,
+      queued: false,
+      queuedby: "",
+      filled: false,
+      filledby: "",
+      canceled: false,
+      canceledby: "",
+      usernotes: "",
+      adminnotes: "",
+      createdon: ""
+    }
+  });
+
+  const initialMember = {
+    memberid: 0,
+    fname: "",
+    lname: "",
     street: "",
     city: "",
     zip: "",
     email: "",
-    phone: ""
-  });
+    phone: "",
+    officer: false,
+    otitle: null
+  };
 
-  const [members, setMembers] = useState([]);
+  const initialRequest = {
+    memberid: 0,
+    requested: "",
+    fname: "",
+    lname: "",
+    street: "",
+    city: "",
+    zip: "",
+    hood: "",
+    email: "",
+    phone: "",
+    mailinglist: false,
+    queued: false,
+    queuedby: "",
+    filled: false,
+    filledby: "",
+    canceled: false,
+    canceledby: "",
+    usernotes: "",
+    adminnotes: "",
+    createdon: ""
+  };
 
-  const handleMemberFormChange = e => {
-    const { name, value } = e.target;
+  const handleAppChange = (e, section, newValue) => {
+    const { name, value, type } = e.target;
 
-    setFormData(prev => ({
+    setAdminData(prev => ({
       ...prev,
-      [name]: value
+      [section]: {
+        ...prev[section],
+        [name]: newValue !== undefined ? newValue : type === "radio" ? value === "true" : value
+      }
+    }));
+  };
+
+  const resetMember = () => {
+    setAdminData(prev => ({
+      ...prev,
+      member: initialMember
+    }));
+  };
+  const resetRequest = () => {
+    setAdminData(prev => ({
+      ...prev,
+      request: initialRequest
     }));
   };
 
   return (
-    <FormContext.Provider value={{ formData, handleMemberFormChange }}>
+    <FormContext.Provider
+      value={{ adminData, handleAppChange, setAdminData, resetMember, resetRequest }}
+    >
       {children}
     </FormContext.Provider>
   );

@@ -5,6 +5,8 @@ dotenv.config();
 
 const { Pool } = pg;
 
+pg.types.setTypeParser(1082, value => value);
+
 const pool = new Pool({
   host: process.env.DB_HOST,
   port: process.env.DB_PORT,

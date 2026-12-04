@@ -5,18 +5,25 @@ import { createRoot } from "react-dom/client";
 import { FormProvider } from "./storage/FormContext.jsx";
 import AddMember from "./pages/AddMember.jsx";
 import { ViewMembers } from "./pages/ViewMembers.jsx";
-import { Requests } from "./pages/Requests.jsx";
+import { ViewRequests } from "./pages/ViewRequests.jsx";
 import { MemberDetails } from "./pages/MemberDetails.jsx";
+import MakeRequest from "./pages/MakeRequest.jsx";
+import { RequestDetails } from "./pages/RequestDetails.jsx";
+import { Inventory } from "./pages/Inventory.jsx";
+import { Welcome } from "./pages/Welcome.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <FormProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<ViewMembers />} />
+          <Route path="/viewmembers" element={<ViewMembers />} />
           <Route path="/addmember" element={<AddMember />} />
-          <Route path="/requests" element={<Requests />} />
-          <Route path="/:id" element={<MemberDetails />} />
+          <Route path="/" element={<ViewRequests />} />
+          <Route path="/makerequest" element={<MakeRequest />} />
+          <Route path="/memberdetails/:id" element={<MemberDetails />} />
+          <Route path="/requestdetails/:id" element={<RequestDetails />} />
+          <Route path="/inventory" element={<Inventory />} />
         </Routes>
       </BrowserRouter>
     </FormProvider>

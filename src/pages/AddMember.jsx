@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import useForm from "../storage/FormContext.jsx";
 
@@ -13,16 +14,22 @@ import "./styles.css";
 import "tailwindcss";
 import { Header } from "../components/Header.jsx";
 
-function App() {
+export function AddMember() {
   const [submitStatus, setSubmitStatus] = useState("");
-  const { formData } = useForm();
+  const { adminData, resetMember } = useForm();
+  const { member } = adminData;
+  const { phone } = member;
+  console.log(phone);
+
+  const navigate = useNavigate();
 
   async function handleSubmit(e) {
     e.preventDefault();
     setSubmitStatus("Submitting...");
     try {
-      const result = await sendMember(formData);
+      const result = await sendMember(adminData);
       console.log(result);
+      navigate("/viewmembers");
       setSubmitStatus("Member successfully added!");
     } catch (error) {
       console.error(error);
@@ -30,7 +37,6 @@ function App() {
     }
   }
 
-  // submit status needs attn
   return (
     <>
       <Header />
@@ -39,8 +45,8 @@ function App() {
         <form onSubmit={handleSubmit}>
           <div className={formdiv}>
             <InputContainer heading="Name">
-              <Input labelnm="first" placeholder="Uncle" autocomplete="given-name" />
-              <Input labelnm="last" placeholder="Sam" autocomplete="family-name" />
+              <Input labelnm="fname" placeholder="Uncle" autocomplete="given-name" />
+              <Input labelnm="lname" placeholder="Sam" autocomplete="family-name" />
             </InputContainer>
             <InputContainer heading="Address">
               <Input
@@ -49,15 +55,22 @@ function App() {
                 autocomplete="street-address"
               />
               <Input labelnm="city" placeholder="Washington" autocomplete="address-level2" />
-              <Input labelnm="zip" placeholder="20500" type="text" />
+              <Input labelnm="zip" placeholder="20500" type="text" inputmode="numeric" />
             </InputContainer>
             <InputContainer heading="Contact">
-              <Input type="tel" labelnm="phone" placeholder="10 digits" autocomplete="tel" />
+              <Input
+                type="tel"
+                labelnm="phone"
+                placeholder="10 digits"
+                autocomplete="tel"
+                inputmode="tel"
+              />
               <Input
                 type="email"
                 labelnm="email"
                 placeholder="user@domain.ext"
                 autocomplete="email"
+                inputmode="email"
               />
             </InputContainer>
           </div>
@@ -72,4 +85,4 @@ function App() {
   );
 }
 
-export default App;
+export default AddMember;

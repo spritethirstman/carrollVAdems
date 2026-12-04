@@ -4,15 +4,15 @@ import { SingleMember } from "../components/SingleMember";
 import { Header } from "../components/Header.jsx";
 
 import {
-  ViewMembersHeadlineh6CN,
-  ViewMembersHeadlineFirstSpanCN,
-  ViewMembersHeadlineLastSpanCN,
-  ViewMembersHeadlineStreetSpanCN,
-  ViewMembersHeadlineCitySpanCN,
-  ViewMembersHeadlineZipSpanCN,
-  ViewMembersHeadlinePhoneSpanCN,
-  ViewMembersHeadlineEmailSpanCN,
-  ViewMembersHeadlineOTitleSpanCN
+  LnameSpan,
+  FnameSpan,
+  StreetSpan,
+  CitySpan,
+  ZipSpan,
+  PhoneSpan,
+  EmailSpan,
+  ViewMembersPageCN,
+  ViewMembersHeadlineh6CN
 } from "../storage/Strings.js";
 import "./styles.css";
 import "tailwindcss";
@@ -29,10 +29,10 @@ export function ViewMembers() {
           throw new Error("Failed to fetch members");
         }
         const data = await response.json();
+
         setMembers(data);
-        console.log(data);
       } catch (error) {
-        console.error(error);
+        console.log("useEffect get members error");
       }
     }
 
@@ -43,20 +43,22 @@ export function ViewMembers() {
     <>
       <Header />
       <h6 className={ViewMembersHeadlineh6CN}>Officers are blue.</h6>
-      <div className="ViewMembersPageCN">
-        <span className={ViewMembersHeadlineLastSpanCN}>Last</span>
-        <span className={ViewMembersHeadlineFirstSpanCN}>First</span>
-        <span className={ViewMembersHeadlineStreetSpanCN}>Street</span>
-        <span className={ViewMembersHeadlineCitySpanCN}>City</span>
-        <span className={ViewMembersHeadlineZipSpanCN}>ZIP</span>
-        <span className={ViewMembersHeadlinePhoneSpanCN}>Phone</span>
-        <span className={ViewMembersHeadlineEmailSpanCN}>Email</span>
-        <span className={ViewMembersHeadlineOTitleSpanCN}>Off. Title</span>
-        <ul>
-          {members.map(member => (
-            <SingleMember members={members} key={member.memberid} member={member} />
-          ))}
-        </ul>
+      <div className="flex justify-center">
+        {" "}
+        <div className={ViewMembersPageCN}>
+          <span className={LnameSpan}>Last</span>
+          <span className={FnameSpan}>First</span>
+          <span className={StreetSpan}>Street</span>
+          <span className={CitySpan}>City</span>
+          <span className={ZipSpan}>ZIP</span>
+          <span className={PhoneSpan}>Phone</span>
+          <span className={EmailSpan}>Email</span>
+          <ul>
+            {members.map(member => (
+              <SingleMember members={members} key={member.memberid} member={member} />
+            ))}
+          </ul>
+        </div>
       </div>
     </>
   );

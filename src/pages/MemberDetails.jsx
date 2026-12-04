@@ -1,56 +1,184 @@
-import { useState } from "react";
-import { useLocation } from "react-router-dom";
-import { Header } from "../components/Header.jsx";
-import {
-  MemberDetailsDivCN,
-  MemberDetailsHeadlineCN,
-  MemberDetailsInfoDivCN,
-  MemberDetailsSectionCN,
-  MemberDetailsSectionLabelCN
-} from "../storage/Strings.js";
-import parsePhoneNumber from "libphonenumber-js";
-import { formatPhone } from "../storage/helpers.js";
+import { useLocation, useNavigate } from "react-router-dom";
 
-export function MemberDetails({}) {
+import useForm from "../storage/FormContext.jsx";
+
+import Input from "../components/Input.jsx";
+import { InputContainer } from "../components/InputContainer.jsx";
+
+import {
+  addmemberheadline,
+  addmembercn,
+  formdiv,
+  submitbuttoncn,
+  MemberDetailsOfficerChangeDivCN
+} from "../storage/Strings.js";
+import { deleteMember, editMember } from "../storage/apicomms.js";
+
+import "./styles.css";
+import "tailwindcss";
+import { Header } from "../components/Header.jsx";
+import { useEffect } from "react";
+
+export function MemberDetails() {
+  const { adminData, setAdminData, resetMember } = useForm();
+  const { member, details } = adminData;
+  const { editing, deletion, detailsPage } = details;
+  const { officer, memberid, otitle } = member;
+
   const location = useLocation();
-  const state = location.state;
-  const { memberid, fname, lname, street, city, zip, phone, email, officer, otitle } = state;
-  if (!state) {
-    return (
-      <>
-        <Header />
-        <h1 className="text-center">Website error. Contact developer.</h1>;
-      </>
-    );
+
+  const navigate = useNavigate();
+
+  function handleEdit(e) {
+    e.preventDefault();
+    setAdminData(prev => ({
+      ...prev,
+      details: { detailsPage: false, editing: true, deletion: false }
+    }));
   }
+
+  async function confirmEdits(e) {
+    e.preventDefault();
+    try {
+      const result = await editMember(member);
+      setAdminData(prev => ({
+        ...prev,
+        details: { detailsPage: true, editing: false, deletion: false }
+      }));
+      navigate("/viewmembers");
+      resetMember();
+      window.alert("Edits successful!");
+    } catch (err) {
+      throw new console.error("Error: ", err);
+    }
+  }
+
+  async function handleDelete(e) {
+    e.preventDefault();
+    setAdminData(prev => ({
+      ...prev,
+      details: { detailsPage: true, editing: false, deletion: true }
+    }));
+    const almost = confirm("Really Delete?!");
+    if (almost) {
+      const response = await deleteMember(memberid);
+      navigate("/viewmembers");
+    } else {
+      setAdminData(prev => ({
+        ...prev,
+        details: { detailsPage: true, editing: false, deletion: false }
+      }));
+    }
+  }
+
+  function officerTrue(params) {
+    setAdminData(prev => ({
+      ...prev,
+      member: {
+        ...prev.member,
+        officer: true
+      }
+    }));
+  }
+  function officerFalse(params) {
+    setAdminData(prev => ({
+      ...prev,
+      member: {
+        ...prev.member,
+        officer: false
+      }
+    }));
+  }
+
+  useEffect(() => {
+    setAdminData(prev => ({
+      ...prev,
+      details: { ...prev.details, detailsPage: true, editing: false, deletion: false }
+    }));
+  }, []);
 
   return (
     <>
       <Header />
-      <div className={MemberDetailsDivCN}>
-        <h1 className={MemberDetailsHeadlineCN}>Member Details</h1>
-        <div className={MemberDetailsInfoDivCN}>
-          <div className={MemberDetailsSectionCN}>
-            <label className={MemberDetailsSectionLabelCN}>Name</label>
-            <p>{fname}</p>
-            <p>{lname}</p>
+      <main className={addmembercn}>
+        <h1 className={addmemberheadline}>Member Details</h1>
+        <form>
+          <div className={formdiv}>
+            <InputContainer heading="Name">
+              <Input labelnm="fname" />
+              <Input labelnm="lname" />
+            </InputContainer>
+            <InputContainer heading="Address">
+              <Input labelnm="street" />
+              <Input labelnm="city" />
+              <Input labelnm="zip" />
+            </InputContainer>
+            <InputContainer heading="Contact">
+              <Input type="tel" labelnm="phone" />
+              <Input type="email" labelnm="email" />
+            </InputContainer>
           </div>
-          <div className={MemberDetailsSectionCN}>
-            <label className={MemberDetailsSectionLabelCN}>Address</label>
-            <div className="flex left-align">
-              <p>{street}</p>
-              <p>
-                {city}, {zip}
-              </p>
-            </div>
+          <div className={MemberDetailsOfficerChangeDivCN}>
+            <InputContainer heading="Officer">
+              <div className="flex">
+                {" "}
+                <label htmlFor="officer-yes" className="px-2">
+                  <p className={officer ? "text-blue-500" : ""}>Yes</p>
+                </label>
+                <input
+                  type="radio"
+                  disabled={detailsPage}
+                  value="true"
+                  checked={officer === true}
+                  onChange={officerTrue}
+                />
+              </div>
+
+              <div className="flex">
+                <label htmlFor="officer-no" className="px-2">
+                  <p className={officer ? "" : "text-blue-500"}>No</p>
+                </label>
+                <input
+                  className="mx-1"
+                  type="radio"
+                  labelnm="officer"
+                  disabled={detailsPage}
+                  value="false"
+                  checked={officer === false}
+                  onChange={officerFalse}
+                />
+              </div>
+            </InputContainer>{" "}
+            <InputContainer heading="Title">
+              <Input labelnm="otitle" />
+            </InputContainer>
           </div>
-          <div className={MemberDetailsSectionCN}>
-            <label className={MemberDetailsSectionLabelCN}>Contact</label>
-            <p>{formatPhone(phone)}</p>
-            <p>{email}</p>
-          </div>
-        </div>{" "}
-      </div>
+
+          <button
+            className={editing ? submitbuttoncn + " bg-blue-500 text-white" : submitbuttoncn}
+            onClick={handleEdit}
+          >
+            {details ? "Edit Member" : ""}
+          </button>
+
+          <button className={submitbuttoncn} onClick={handleDelete}>
+            {details ? "Delete Member" : ""}
+          </button>
+          {editing && (
+            <button
+              className={editing ? submitbuttoncn + " bg-blue-500 text-white" : submitbuttoncn}
+              onClick={confirmEdits}
+            >
+              Confirm Edits
+            </button>
+          )}
+
+          <p>{deletion ? "Really Delete?!" : ""}</p>
+          <p>{editing ? "Editing..." : ""}</p>
+        </form>
+      </main>
     </>
   );
 }
+
+export default MemberDetails;

@@ -10,6 +10,10 @@ export const neighborhoods = [
   "Fancy Gap",
   "Five Forks",
   "Gladesboro",
+  "Galax (North)",
+  "Galax (South)",
+  "Galax (East)",
+  "Galax (West)",
   "Hillsville",
   "Lambsburg",
   "Laurel Fork",
@@ -18,4 +22,11 @@ export const neighborhoods = [
   "Pipers Gap",
   "Sylvatus",
   "Woodlawn"
+];
+export const requestitems = [
+  "Sourdough",
+  "Sane Democrats",
+  "Chris Van Hollen",
+  "NOT Chuck Schumer",
+  "NOT Hakeem Jeffries"
 ];

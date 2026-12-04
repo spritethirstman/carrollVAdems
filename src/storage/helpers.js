@@ -14,14 +14,30 @@ export function ArrayRandomizer(num) {
   const coeff = Math.random();
   return Math.floor(length * coeff);
 }
-export function formatPhone(phone) {
+export function formatPhone(phone, db, user) {
   try {
-    const parsed = parsePhoneNumber(phone, "US");
-    console.log("parsed: ", parsed);
-    return parsed.formatNational();
-  } catch {
-    console.log("format phone error");
+    const eleven = phone.replace(/\D/g, "");
 
+    if (eleven.length === 11 && eleven.startsWith("1")) {
+      const national = eleven.slice(1);
+      console.log(national);
+
+      const parsed = parsePhoneNumber(national.slice(0, 10));
+      return parsed.formatNational();
+    } else {
+      const parsed = parsePhoneNumber(eleven, "US");
+      return parsed.formatNational();
+    }
+  } catch {
     return phone;
   }
+}
+export function formatDate(date) {
+  if (!date) return "";
+
+  const [year, month, longday] = date.split("-");
+  const day = longday.split("T");
+  const lasttwo = year.split("0");
+
+  return `${month}-${day[0]}-${lasttwo[1]}`;
 }

@@ -9,8 +9,6 @@ DEMS #103255
 Gray text on bottom #747376
 */
 
-@import "tailwindcss";
-
 .gabarito-500 > {
   font-family: "Gabarito", sans-serif;
   font-optical-sizing: auto;
@@ -31,7 +29,7 @@ html::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("/src/assets/ccdems-oldcourthouse.jpg");
+  background-image: url("/src/assets/oldcourthouse.jpg");
   background-size: stretch;
   background-position: center;
   background-repeat: no-repeat;
