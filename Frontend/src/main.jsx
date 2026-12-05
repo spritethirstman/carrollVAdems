@@ -1,4 +1,4 @@
-import { Routes, Route, BrowserRouter } from "react-router-dom";
+import { Routes, Route, HashRouter } from "react-router-dom";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
@@ -15,7 +15,7 @@ import { Welcome } from "./pages/Welcome.jsx";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <FormProvider>
-      <BrowserRouter>
+      <HashRouter>
         <Routes>
           <Route path="/viewmembers" element={<ViewMembers />} />
           <Route path="/addmember" element={<AddMember />} />
@@ -25,7 +25,7 @@ createRoot(document.getElementById("root")).render(
           <Route path="/requestdetails/:id" element={<RequestDetails />} />
           <Route path="/inventory" element={<Inventory />} />
         </Routes>
-      </BrowserRouter>
+      </HashRouter>
     </FormProvider>
   </StrictMode>
 );
