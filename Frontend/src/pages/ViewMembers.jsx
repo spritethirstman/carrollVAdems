@@ -23,7 +23,12 @@ export function ViewMembers() {
   useEffect(() => {
     async function getMembers() {
       try {
-        const response = await fetch("http://localhost:5000/api/members");
+        const response = await fetch(window.demsAdmin.apiUrl + "members", {
+          method: "GET",
+          headers: {
+            "X-WP-Nonce": window.demsAdmin.nonce
+          }
+        });
 
         if (!response.ok) {
           throw new Error("Failed to fetch members");

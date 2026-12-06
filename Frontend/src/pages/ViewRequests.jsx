@@ -21,7 +21,7 @@ export function ViewRequests() {
   useEffect(() => {
     async function getRequests() {
       try {
-        const response = await fetch("http://localhost:5000/api/requests");
+        const response = await fetch("window.demsAdmin.apiUrlrequests");
 
         if (!response.ok) {
           throw new Error("Failed to fetch requests");

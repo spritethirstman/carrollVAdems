@@ -13,8 +13,8 @@ export function FormProvider({ children }) {
       zip: "",
       email: "",
       phone: "",
-      officer: false,
-      otitle: null
+      officer: 0,
+      otitle: ""
     },
     details: {
       editing: false,

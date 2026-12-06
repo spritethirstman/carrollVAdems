@@ -27,7 +27,7 @@ export function AddMember() {
     e.preventDefault();
     setSubmitStatus("Submitting...");
     try {
-      const result = await sendMember(adminData);
+      const result = await sendMember(member);
       console.log(result);
       navigate("/viewmembers");
       setSubmitStatus("Member successfully added!");

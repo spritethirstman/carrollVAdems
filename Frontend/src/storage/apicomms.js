@@ -3,25 +3,31 @@ import useForm from "./FormContext.jsx";
 import { useNavigate } from "react-router-dom";
 
 export async function sendMember(member) {
-  const response = await fetch("http://localhost:5000/api/addmember", {
+  const response = await fetch(window.demsAdmin.apiUrl + "members", {
     method: "POST",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
+      "X-WP-Nonce": window.demsAdmin.nonce
     },
-    body: JSON.stringify(adminData.member)
+    body: JSON.stringify(member)
   });
-  window.alert("Member successfully added!");
+
   if (!response.ok) {
     throw new Error("Failed to save member.");
   }
 
-  return response.json();
+  const result = await response.json();
+
+  window.alert("Member successfully added!");
+
+  return result;
 }
 export async function editMember(member) {
-  const response = await fetch("http://localhost:5000/api/editmember", {
+  const response = await fetch(window.demsAdmin.apiUrl + "members", {
     method: "PUT",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
+      "X-WP-Nonce": window.demsAdmin.nonce
     },
     body: JSON.stringify(member)
   });
@@ -31,10 +37,11 @@ export async function editMember(member) {
   return response.json();
 }
 export async function deleteMember(memberid) {
-  const response = await fetch("http://localhost:5000/api/deletemember", {
+  const response = await fetch(window.demsAdmin.apiUrl + "members", {
     method: "DELETE",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
+      "X-WP-Nonce": window.demsAdmin.nonce
     },
 
     body: JSON.stringify({ memberid })
@@ -45,10 +52,11 @@ export async function deleteMember(memberid) {
   return response.json();
 }
 export async function makeRequest(request) {
-  const response = await fetch("http://localhost:5000/api/makerequest", {
+  const response = await fetch(window.demsAdmin.apiUrl + "request", {
     method: "POST",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
+      "X-WP-Nonce": window.demsAdmin.nonce
     },
     body: JSON.stringify(request)
   });
@@ -60,10 +68,11 @@ export async function makeRequest(request) {
   return response.json();
 }
 export async function updateRequest(request) {
-  const response = await fetch("http://localhost:5000/api/updaterequest", {
+  const response = await fetch(window.demsAdmin.apiUrl + "request", {
     method: "PUT",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
+      "X-WP-Nonce": window.demsAdmin.nonce
     },
     body: JSON.stringify(request)
   });
@@ -75,10 +84,11 @@ export async function updateRequest(request) {
   return response.json();
 }
 export async function deleteRequest(requestid) {
-  const response = await fetch("http://localhost:5000/api/deleterequest", {
+  const response = await fetch(window.demsAdmin.apiUrl + "request", {
     method: "DELETE",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
+      "X-WP-Nonce": window.demsAdmin.nonce
     },
     body: JSON.stringify({ requestid })
   });
@@ -90,10 +100,11 @@ export async function deleteRequest(requestid) {
   return response.json();
 }
 export async function plusRequestHistory(request) {
-  const response = await fetch("http://localhost:5000/api/plusrequesthistory", {
+  const response = await fetch(window.demsAdmin.apiUrl + "request", {
     method: "POST",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
+      "X-WP-Nonce": window.demsAdmin.nonce
     },
     body: JSON.stringify(request)
   });
