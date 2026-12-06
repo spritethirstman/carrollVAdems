@@ -34,6 +34,7 @@ export function SingleRequest({ request }) {
       request: request
     }));
   }
+  console.log("queued: ", queued, typeof queued);
 
   return (
     <li className={`flex items-center `}>
@@ -44,6 +45,8 @@ export function SingleRequest({ request }) {
           value = formatPhone(field.value);
         } else if (field.date) {
           value = formatDate(field.value);
+        } else if (!field.value) {
+          value = "";
         }
 
         return (

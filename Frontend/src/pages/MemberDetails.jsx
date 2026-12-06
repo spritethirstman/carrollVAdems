@@ -33,7 +33,7 @@ export function MemberDetails() {
     e.preventDefault();
     setAdminData(prev => ({
       ...prev,
-      details: { detailsPage: false, editing: true, deletion: false }
+      details: { detailsPage: 0, editing: 1, deletion: 0 }
     }));
   }
 
@@ -43,7 +43,7 @@ export function MemberDetails() {
       const result = await editMember(member);
       setAdminData(prev => ({
         ...prev,
-        details: { detailsPage: true, editing: false, deletion: false }
+        details: { detailsPage: 1, editing: 0, deletion: 0 }
       }));
       navigate("/viewmembers");
       resetMember();
@@ -57,7 +57,7 @@ export function MemberDetails() {
     e.preventDefault();
     setAdminData(prev => ({
       ...prev,
-      details: { detailsPage: true, editing: false, deletion: true }
+      details: { detailsPage: 1, editing: 0, deletion: 1 }
     }));
     const almost = confirm("Really Delete?!");
     if (almost) {
@@ -66,7 +66,7 @@ export function MemberDetails() {
     } else {
       setAdminData(prev => ({
         ...prev,
-        details: { detailsPage: true, editing: false, deletion: false }
+        details: { detailsPage: 1, editing: 0, deletion: 0 }
       }));
     }
   }
@@ -76,7 +76,7 @@ export function MemberDetails() {
       ...prev,
       member: {
         ...prev.member,
-        officer: true
+        officer: 1
       }
     }));
   }
@@ -85,15 +85,17 @@ export function MemberDetails() {
       ...prev,
       member: {
         ...prev.member,
-        officer: false
+        officer: 0
       }
     }));
   }
 
+  console.log("officer: ", officer, typeof officer);
+
   useEffect(() => {
     setAdminData(prev => ({
       ...prev,
-      details: { ...prev.details, detailsPage: true, editing: false, deletion: false }
+      details: { ...prev.details, detailsPage: 1, editing: 0, deletion: 0 }
     }));
   }, []);
 
@@ -123,20 +125,20 @@ export function MemberDetails() {
               <div className="flex">
                 {" "}
                 <label htmlFor="officer-yes" className="px-2">
-                  <p className={officer ? "text-blue-500" : ""}>Yes</p>
+                  <p className={officer && "text-blue-500"}>Yes</p>
                 </label>
                 <input
                   type="radio"
                   disabled={detailsPage}
                   value="true"
-                  checked={officer === true}
+                  checked={officer}
                   onChange={officerTrue}
                 />
               </div>
 
               <div className="flex">
                 <label htmlFor="officer-no" className="px-2">
-                  <p className={officer ? "" : "text-blue-500"}>No</p>
+                  <p className={!officer && "text-red-500"}>No</p>
                 </label>
                 <input
                   className="mx-1"
@@ -144,7 +146,7 @@ export function MemberDetails() {
                   labelnm="officer"
                   disabled={detailsPage}
                   value="false"
-                  checked={officer === false}
+                  checked={!officer}
                   onChange={officerFalse}
                 />
               </div>

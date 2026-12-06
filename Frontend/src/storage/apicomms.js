@@ -52,7 +52,7 @@ export async function deleteMember(memberid) {
   return response.json();
 }
 export async function makeRequest(request) {
-  const response = await fetch(window.demsAdmin.apiUrl + "request", {
+  const response = await fetch(window.demsAdmin.apiUrl + "requests", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -68,7 +68,7 @@ export async function makeRequest(request) {
   return response.json();
 }
 export async function updateRequest(request) {
-  const response = await fetch(window.demsAdmin.apiUrl + "request", {
+  const response = await fetch(window.demsAdmin.apiUrl + "requests", {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
@@ -84,7 +84,7 @@ export async function updateRequest(request) {
   return response.json();
 }
 export async function deleteRequest(requestid) {
-  const response = await fetch(window.demsAdmin.apiUrl + "request", {
+  const response = await fetch(window.demsAdmin.apiUrl + "requests", {
     method: "DELETE",
     headers: {
       "Content-Type": "application/json",
@@ -100,7 +100,7 @@ export async function deleteRequest(requestid) {
   return response.json();
 }
 export async function plusRequestHistory(request) {
-  const response = await fetch(window.demsAdmin.apiUrl + "request", {
+  const response = await fetch(window.demsAdmin.apiUrl + "requests", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

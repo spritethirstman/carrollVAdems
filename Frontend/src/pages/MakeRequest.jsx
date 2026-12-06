@@ -46,7 +46,7 @@ export function MakeRequest() {
       ...prev,
       request: {
         ...prev.request,
-        mailinglist: true
+        mailinglist: 1
       }
     }));
   }
@@ -55,7 +55,7 @@ export function MakeRequest() {
       ...prev,
       request: {
         ...prev.request,
-        mailinglist: false
+        mailinglist: 0
       }
     }));
   }
@@ -82,7 +82,7 @@ export function MakeRequest() {
   useEffect(() => {
     setAdminData(prev => ({
       ...prev,
-      details: { detailsPage: false, editing: false, deletion: false }
+      details: { detailsPage: 0, editing: 0, deletion: 0 }
     }));
     resetRequest();
   }, []);
@@ -145,7 +145,7 @@ export function MakeRequest() {
                   type="radio"
                   className="mx-1"
                   value="true"
-                  checked={mailinglist === true}
+                  checked={mailinglist}
                   onChange={mailinglistTrue}
                 />
               </div>
@@ -158,7 +158,7 @@ export function MakeRequest() {
                   className="mx-1"
                   type="radio"
                   value="false"
-                  checked={mailinglist === false}
+                  checked={!mailinglist}
                   onChange={mailinglistFalse}
                 />
               </div>

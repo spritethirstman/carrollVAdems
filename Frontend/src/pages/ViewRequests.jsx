@@ -21,7 +21,14 @@ export function ViewRequests() {
   useEffect(() => {
     async function getRequests() {
       try {
-        const response = await fetch("window.demsAdmin.apiUrlrequests");
+        const response = await fetch(window.demsAdmin.apiUrl + "requests", {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            "X-WP-Nonce": window.demsAdmin.nonce
+          },
+          body: JSON.stringify()
+        });
 
         if (!response.ok) {
           throw new Error("Failed to fetch requests");

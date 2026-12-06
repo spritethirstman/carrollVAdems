@@ -17,9 +17,9 @@ export function FormProvider({ children }) {
       otitle: ""
     },
     details: {
-      editing: false,
-      deletion: false,
-      detailsPage: false
+      editing: 0,
+      deletion: 0,
+      detailsPage: 0
     },
     request: {
       memberid: 0,
@@ -32,12 +32,12 @@ export function FormProvider({ children }) {
       hood: "",
       email: "",
       phone: "",
-      mailinglist: false,
-      queued: false,
+      mailinglist: 0,
+      queued: 0,
       queuedby: "",
-      filled: false,
+      filled: 0,
       filledby: "",
-      canceled: false,
+      canceled: 0,
       canceledby: "",
       usernotes: "",
       adminnotes: "",
@@ -54,7 +54,7 @@ export function FormProvider({ children }) {
     zip: "",
     email: "",
     phone: "",
-    officer: false,
+    officer: 0,
     otitle: null
   };
 
@@ -69,12 +69,12 @@ export function FormProvider({ children }) {
     hood: "",
     email: "",
     phone: "",
-    mailinglist: false,
-    queued: false,
+    mailinglist: 0,
+    queued: 0,
     queuedby: "",
-    filled: false,
+    filled: 0,
     filledby: "",
-    canceled: false,
+    canceled: 0,
     canceledby: "",
     usernotes: "",
     adminnotes: "",

@@ -29,6 +29,7 @@ export function AddMember() {
     try {
       const result = await sendMember(member);
       console.log(result);
+      resetMember();
       navigate("/viewmembers");
       setSubmitStatus("Member successfully added!");
     } catch (error) {

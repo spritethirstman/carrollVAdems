@@ -28,7 +28,8 @@ import { Header } from "../components/Header.jsx";
 export function RequestDetails() {
   const [ogRequest, setOgRequest] = useState({});
   const { adminData, setAdminData, resetMember, handleAppChange } = useForm();
-  const { request, details } = adminData;
+  const { request, details, member } = adminData;
+  const { officer } = member;
   const { detailsPage } = details;
   const {
     mailinglist,
@@ -59,7 +60,7 @@ export function RequestDetails() {
   function queueRequest(e) {
     const queuedRequest = {
       ...request,
-      queued: true,
+      queued: 1,
       queuedby: "WPuser"
     };
     setAdminData(prev => ({
@@ -72,7 +73,7 @@ export function RequestDetails() {
   async function markFilled(params) {
     const filledRequest = {
       ...request,
-      filled: true,
+      filled: 1,
       filledby: "WPuser"
     };
     setAdminData(prev => ({
@@ -102,7 +103,7 @@ export function RequestDetails() {
 
     const canceledRequest = {
       ...request,
-      canceled: true,
+      canceled: 1,
       canceledby: "WPuser"
     };
 
@@ -140,7 +141,7 @@ export function RequestDetails() {
       ...prev,
       request: {
         ...prev.request,
-        mailinglist: true
+        mailinglist: 1
       }
     }));
   }
@@ -149,10 +150,12 @@ export function RequestDetails() {
       ...prev,
       request: {
         ...prev.request,
-        mailinglist: false
+        mailinglist: 0
       }
     }));
   }
+
+  console.log("officer: ", officer, typeof officer);
 
   useEffect(() => {
     const updatedRequest = {
@@ -161,7 +164,7 @@ export function RequestDetails() {
     };
     setAdminData(prev => ({
       ...prev,
-      details: { detailsPage: true, editing: false, deletion: false },
+      details: { detailsPage: 1, editing: 0, deletion: 0 },
       request: {
         ...prev.request,
         adminnotes: prev.request.adminnotes === null ? "" : prev.request.adminnotes
@@ -232,24 +235,18 @@ export function RequestDetails() {
                 <label htmlFor="mailinglist-yes" className="px-2">
                   <p className={mailinglist ? "text-blue-500" : ""}>Yes</p>
                 </label>
-                <input
-                  type="radio"
-                  className="mx-1"
-                  value="true"
-                  checked={mailinglist === true}
-                  disabled
-                />
+                <input type="radio" className="mx-1" value="true" checked={mailinglist} disabled />
               </div>
 
               <div className="flex">
                 <label htmlFor="mailinglist-no" className="px-2">
-                  <p className={mailinglist ? "" : "text-blue-500"}>No</p>
+                  <p className={mailinglist ? "" : "text-red-500"}>No</p>
                 </label>
                 <input
                   className="mx-1"
                   type="radio"
                   value="false"
-                  checked={mailinglist === false}
+                  checked={!mailinglist}
                   disabled
                 />
               </div>
@@ -294,7 +291,7 @@ export function RequestDetails() {
                     <>
                       <p>Awaiting fulfillment </p>
                       <button type="button" onClick={markFilled} className="border rounded-sm p-1">
-                        Mark filled //onclick handler needed
+                        Mark filled
                       </button>
                     </>
                   )}

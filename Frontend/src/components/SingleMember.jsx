@@ -42,7 +42,7 @@ export function SingleMember({ member }) {
     <li className={`flex items-center ${officer && ViewMembersOfficerCN}`}>
       {values.map((field, index) => (
         <span key={index} className={field.className}>
-          {field.phone === true ? formatPhone(field.value, "db") : field.value}
+          {field.phone ? formatPhone(field.value, "db") : field.value}
         </span>
       ))}
       <Link
