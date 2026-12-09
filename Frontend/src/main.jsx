@@ -12,6 +12,8 @@ import { RequestDetails } from "./pages/RequestDetails.jsx";
 import { Inventory } from "./pages/Inventory.jsx";
 import { Welcome } from "./pages/Welcome.jsx";
 
+import "tailwindcss";
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <FormProvider>

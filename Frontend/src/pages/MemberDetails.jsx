@@ -10,22 +10,24 @@ import {
   addmembercn,
   formdiv,
   submitbuttoncn,
-  MemberDetailsOfficerChangeDivCN
+  MemberDetailsOfficerChangeDivCN,
+  MemberDetailsDeleteButtonCN
 } from "../storage/Strings.js";
 import { deleteMember, editMember } from "../storage/apicomms.js";
 
 import "./styles.css";
-import "tailwindcss";
+
 import { Header } from "../components/Header.jsx";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export function MemberDetails() {
+  const [ogMember, setOgMember] = useState({});
   const { adminData, setAdminData, resetMember } = useForm();
   const { member, details } = adminData;
+  const { officer, memberid } = member;
   const { editing, deletion, detailsPage } = details;
-  const { officer, memberid, otitle } = member;
 
-  const location = useLocation();
+  const hasChanges = ogMember !== null && JSON.stringify(ogMember) !== JSON.stringify(member);
 
   const navigate = useNavigate();
 
@@ -33,7 +35,7 @@ export function MemberDetails() {
     e.preventDefault();
     setAdminData(prev => ({
       ...prev,
-      details: { detailsPage: 0, editing: 1, deletion: 0 }
+      details: { detailsPage: false, editing: true, deletion: false }
     }));
   }
 
@@ -43,7 +45,7 @@ export function MemberDetails() {
       const result = await editMember(member);
       setAdminData(prev => ({
         ...prev,
-        details: { detailsPage: 1, editing: 0, deletion: 0 }
+        details: { detailsPage: true, editing: false, deletion: false }
       }));
       navigate("/viewmembers");
       resetMember();
@@ -57,7 +59,7 @@ export function MemberDetails() {
     e.preventDefault();
     setAdminData(prev => ({
       ...prev,
-      details: { detailsPage: 1, editing: 0, deletion: 1 }
+      details: { detailsPage: true, editing: false, deletion: true }
     }));
     const almost = confirm("Really Delete?!");
     if (almost) {
@@ -66,7 +68,7 @@ export function MemberDetails() {
     } else {
       setAdminData(prev => ({
         ...prev,
-        details: { detailsPage: 1, editing: 0, deletion: 0 }
+        details: { detailsPage: true, editing: false, deletion: false }
       }));
     }
   }
@@ -76,7 +78,7 @@ export function MemberDetails() {
       ...prev,
       member: {
         ...prev.member,
-        officer: 1
+        officer: true
       }
     }));
   }
@@ -85,18 +87,20 @@ export function MemberDetails() {
       ...prev,
       member: {
         ...prev.member,
-        officer: 0
+        officer: false
       }
     }));
   }
 
-  console.log("officer: ", officer, typeof officer);
-
   useEffect(() => {
+    const staticMember = {
+      ...member
+    };
     setAdminData(prev => ({
       ...prev,
-      details: { ...prev.details, detailsPage: 1, editing: 0, deletion: 0 }
+      details: { ...prev.details, detailsPage: true, editing: false, deletion: false }
     }));
+    setOgMember(staticMember);
   }, []);
 
   return (
@@ -160,18 +164,18 @@ export function MemberDetails() {
             className={editing ? submitbuttoncn + " bg-blue-500 text-white" : submitbuttoncn}
             onClick={handleEdit}
           >
-            {details ? "Edit Member" : ""}
+            Edit Member
           </button>
 
-          <button className={submitbuttoncn} onClick={handleDelete}>
-            {details ? "Delete Member" : ""}
+          <button className={MemberDetailsDeleteButtonCN} onClick={handleDelete}>
+            Delete Member
           </button>
-          {editing && (
+          {hasChanges && (
             <button
               className={editing ? submitbuttoncn + " bg-blue-500 text-white" : submitbuttoncn}
               onClick={confirmEdits}
             >
-              Confirm Edits
+              Confirm Changes
             </button>
           )}
 

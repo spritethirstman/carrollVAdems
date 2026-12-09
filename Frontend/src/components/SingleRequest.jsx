@@ -14,7 +14,6 @@ import {
 import { formatPhone, formatDate } from "../storage/helpers.js";
 
 import checkmark from "../assets/checkmark.png";
-import "tailwindcss";
 
 export function SingleRequest({ request }) {
   const { adminData, handleAppChange, setAdminData } = useForm();

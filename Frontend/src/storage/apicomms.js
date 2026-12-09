@@ -100,13 +100,13 @@ export async function deleteRequest(requestid) {
   return response.json();
 }
 export async function plusRequestHistory(request) {
-  const response = await fetch(window.demsAdmin.apiUrl + "requests", {
+  const response = await fetch(window.demsAdmin.apiUrl + "history", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "X-WP-Nonce": window.demsAdmin.nonce
     },
-    body: JSON.stringify(request)
+    body: JSON.stringify({ request })
   });
 
   if (!response.ok) {

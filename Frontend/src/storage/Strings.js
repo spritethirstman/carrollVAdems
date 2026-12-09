@@ -43,6 +43,8 @@ export const MemberDetailsInfoDivCN = "flex justify-evenly";
 export const MemberDetailsSectionCN = "border rounded-xl p-1 text-center min-w-[150px]";
 export const MemberDetailsSectionLabelCN = "text-2xl text-center underline";
 export const MemberDetailsOfficerChangeDivCN = "flex justify-center text-center";
+export const MemberDetailsDeleteButtonCN = "bg-red-500 p-1 rounded-sm border text-white";
+export const MemberDetailsEditButtonCN = "bg-blue-500 p-1 rounded-sm border text-white";
 
 // View Requests
 export const NameSpan = "min-[900px]:w-[130px]  inline-block truncate m-1";

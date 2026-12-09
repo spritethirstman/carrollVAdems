@@ -5,7 +5,7 @@ const FormContext = createContext(null);
 export function FormProvider({ children }) {
   const [adminData, setAdminData] = useState({
     member: {
-      memberid: 0,
+      memberid: false,
       fname: "",
       lname: "",
       street: "",
@@ -13,16 +13,17 @@ export function FormProvider({ children }) {
       zip: "",
       email: "",
       phone: "",
-      officer: 0,
+      officer: false,
       otitle: ""
     },
     details: {
-      editing: 0,
-      deletion: 0,
-      detailsPage: 0
+      editing: false,
+      deletion: false,
+      detailsPage: false,
+      changes: false
     },
     request: {
-      memberid: 0,
+      memberid: false,
       requested: "",
       fname: "",
       lname: "",
@@ -32,12 +33,12 @@ export function FormProvider({ children }) {
       hood: "",
       email: "",
       phone: "",
-      mailinglist: 0,
-      queued: 0,
+      mailinglist: false,
+      queued: false,
       queuedby: "",
-      filled: 0,
+      filled: false,
       filledby: "",
-      canceled: 0,
+      canceled: false,
       canceledby: "",
       usernotes: "",
       adminnotes: "",
@@ -54,7 +55,7 @@ export function FormProvider({ children }) {
     zip: "",
     email: "",
     phone: "",
-    officer: 0,
+    officer: false,
     otitle: null
   };
 
@@ -69,12 +70,12 @@ export function FormProvider({ children }) {
     hood: "",
     email: "",
     phone: "",
-    mailinglist: 0,
-    queued: 0,
+    mailinglist: false,
+    queued: false,
     queuedby: "",
-    filled: 0,
+    filled: false,
     filledby: "",
-    canceled: 0,
+    canceled: false,
     canceledby: "",
     usernotes: "",
     adminnotes: "",

@@ -20,7 +20,7 @@ import {
 import { neighborhoods, requestitems } from "../storage/Arrays.js";
 
 import "./styles.css";
-import "tailwindcss";
+
 import { Header } from "../components/Header.jsx";
 
 export function MakeRequest() {
@@ -46,7 +46,7 @@ export function MakeRequest() {
       ...prev,
       request: {
         ...prev.request,
-        mailinglist: 1
+        mailinglist: true
       }
     }));
   }
@@ -55,7 +55,7 @@ export function MakeRequest() {
       ...prev,
       request: {
         ...prev.request,
-        mailinglist: 0
+        mailinglist: false
       }
     }));
   }
@@ -82,7 +82,7 @@ export function MakeRequest() {
   useEffect(() => {
     setAdminData(prev => ({
       ...prev,
-      details: { detailsPage: 0, editing: 0, deletion: 0 }
+      details: { detailsPage: false, editing: false, deletion: false }
     }));
     resetRequest();
   }, []);

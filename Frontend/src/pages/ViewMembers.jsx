@@ -15,7 +15,6 @@ import {
   ViewMembersHeadlineh6CN
 } from "../storage/Strings.js";
 import "./styles.css";
-import "tailwindcss";
 
 export function ViewMembers() {
   const [members, setMembers] = useState([]);

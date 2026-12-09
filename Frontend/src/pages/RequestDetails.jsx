@@ -22,11 +22,17 @@ import {
 import { neighborhoods, requestitems } from "../storage/Arrays.js";
 
 import "./styles.css";
-import "tailwindcss";
+
 import { Header } from "../components/Header.jsx";
 
 export function RequestDetails() {
   const [ogRequest, setOgRequest] = useState({});
+  const [status, setStatus] = useState({
+    loading: false,
+    error: false,
+    message: ""
+  });
+  const { loading, error, message } = status;
   const { adminData, setAdminData, resetMember, handleAppChange } = useForm();
   const { request, details, member } = adminData;
   const { officer } = member;
@@ -44,8 +50,7 @@ export function RequestDetails() {
   } = request;
 
   const navigate = useNavigate();
-  const hasChanges =
-    ogRequest !== null && JSON.stringify(adminData.request) !== JSON.stringify(ogRequest);
+  const hasChanges = ogRequest !== null && JSON.stringify(request) !== JSON.stringify(ogRequest);
 
   async function handleEdit(e) {
     e.preventDefault();
@@ -60,7 +65,7 @@ export function RequestDetails() {
   function queueRequest(e) {
     const queuedRequest = {
       ...request,
-      queued: 1,
+      queued: true,
       queuedby: "WPuser"
     };
     setAdminData(prev => ({
@@ -73,23 +78,29 @@ export function RequestDetails() {
   async function markFilled(params) {
     const filledRequest = {
       ...request,
-      filled: 1,
+      filled: true,
       filledby: "WPuser"
     };
-    setAdminData(prev => ({
-      ...prev,
-      request: filledRequest
-    }));
-    const response = await updateRequest(filledRequest);
-    if (response) {
-      const response = plusRequestHistory(filledRequest);
-      if (response) {
-        deleteRequest(filledRequest.requestid);
-      }
+    try {
+      setAdminData(prev => ({
+        ...prev,
+        request: filledRequest
+      }));
+      await updateRequest(filledRequest);
+      await plusRequestHistory(filledRequest);
+      await deleteRequest(filledRequest.requestid);
+    } catch (e) {
+      console.log("markFilled, requestdetails.jsx");
     }
   }
 
   async function cancelRequest(e) {
+    const canceledRequest = {
+      ...request,
+      canceled: true,
+      canceledby: "WPuser"
+    };
+
     if (adminnotes === "") {
       window.alert(
         "Admin notes cannot be blank.\n\nPlease include your cancellation reason there."
@@ -101,29 +112,30 @@ export function RequestDetails() {
     );
     if (!almost) return;
 
-    const canceledRequest = {
-      ...request,
-      canceled: 1,
-      canceledby: "WPuser"
-    };
+    try {
+      setStatus(prev => ({
+        ...prev,
+        loading: true,
+        message: "Loading..."
+      }));
+      await updateRequest(canceledRequest);
+      await plusRequestHistory(canceledRequest);
+      await deleteRequest(canceledRequest.requestid);
+      navigate("/");
+    } catch (error) {
+      console.error("Failed to cancel request:", error);
+      setStatus(prev => ({
+        ...prev,
+        loading: false,
+        error: true,
+        message: "Database error."
+      }));
+    }
 
     setAdminData(prev => ({
       ...prev,
       request: canceledRequest
     }));
-
-    try {
-      const update = await updateRequest(canceledRequest);
-      if (update) {
-        const response = plusRequestHistory(canceledRequest);
-        if (response) {
-          await deleteRequest(canceledRequest.requestid);
-          navigate("/");
-        }
-      }
-    } catch (error) {
-      console.error("Failed to cancel request:", error);
-    }
   }
 
   function setHood(e) {
@@ -141,7 +153,7 @@ export function RequestDetails() {
       ...prev,
       request: {
         ...prev.request,
-        mailinglist: 1
+        mailinglist: true
       }
     }));
   }
@@ -150,7 +162,7 @@ export function RequestDetails() {
       ...prev,
       request: {
         ...prev.request,
-        mailinglist: 0
+        mailinglist: false
       }
     }));
   }
@@ -164,7 +176,7 @@ export function RequestDetails() {
     };
     setAdminData(prev => ({
       ...prev,
-      details: { detailsPage: 1, editing: 0, deletion: 0 },
+      details: { detailsPage: true, editing: false, deletion: false },
       request: {
         ...prev.request,
         adminnotes: prev.request.adminnotes === null ? "" : prev.request.adminnotes
@@ -177,7 +189,11 @@ export function RequestDetails() {
     <>
       <Header />
       <main className={addmembercn}>
-        <h1 className={addmemberheadline}>Request Details</h1>
+        <h1 className={addmemberheadline + error && " text-red-500"}>
+          {error && message}
+          {loading && message}
+          {!loading && !error && "Request Details"}
+        </h1>
         <form onSubmit={handleEdit}>
           <div className={formdiv}>
             <InputContainer heading="Name">

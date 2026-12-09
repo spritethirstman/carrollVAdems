@@ -15,8 +15,6 @@ import {
 
 import { formatPhone } from "../storage/helpers.js";
 
-import "tailwindcss";
-
 export function SingleMember({ member }) {
   const { adminData, handleAppChange, setAdminData } = useForm();
   const { lname, fname, street, city, zip, email, phone, memberid, officer, otitle } = member;

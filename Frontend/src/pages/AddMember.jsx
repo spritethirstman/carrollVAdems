@@ -11,7 +11,7 @@ import { sendMember } from "../storage/apicomms.js";
 import { addmemberheadline, addmembercn, formdiv, submitbuttoncn } from "../storage/Strings.js";
 
 import "./styles.css";
-import "tailwindcss";
+
 import { Header } from "../components/Header.jsx";
 
 export function AddMember() {

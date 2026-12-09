@@ -13,10 +13,13 @@ import {
   ViewMembersPageCN
 } from "../storage/Strings.js";
 import "./styles.css";
-import "tailwindcss";
 
 export function ViewRequests() {
-  const [requests, setRequests] = useState([]);
+  const [requests, setRequests] = useState({
+    requests: [],
+    loading: true
+  });
+  const { loading } = requests;
 
   useEffect(() => {
     async function getRequests() {
@@ -35,7 +38,10 @@ export function ViewRequests() {
         }
         const data = await response.json();
 
-        setRequests(data);
+        setRequests(prev => ({
+          prev,
+          requests: data
+        }));
       } catch (error) {
         console.log("useEffect getRequests error");
       }
@@ -47,7 +53,7 @@ export function ViewRequests() {
   return (
     <>
       <Header />
-      <h1 className="text-4xl text-center mb-2">Open Requests</h1>
+      <h1 className="text-4xl text-center mb-2">{loading ? "Loading..." : "Open Requests"}</h1>
       <div className="flex justify-center">
         {" "}
         <div className={ViewMembersPageCN}>
@@ -59,7 +65,7 @@ export function ViewRequests() {
           <span className={CreatedSpan}>Created</span>
 
           <ul>
-            {requests.map(request => {
+            {requests.requests.map(request => {
               return (
                 <SingleRequest requests={requests} key={request.requestid} request={request} />
               );

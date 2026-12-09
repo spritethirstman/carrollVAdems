@@ -1,4 +1,5 @@
-@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap");
+@import "tailwindcss" important;
 
 /*
 VADEMS logo colors
@@ -8,6 +9,15 @@ DEMS #103255
 
 Gray text on bottom #747376
 */
+#root {
+  font-family: "Gabarito", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: black;
+}
+#root * {
+  font-family: inherit;
+}
 
 .gabarito-500 > {
   font-family: "Gabarito", sans-serif;

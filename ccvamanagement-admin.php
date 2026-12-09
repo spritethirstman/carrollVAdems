@@ -10,9 +10,13 @@ if (!defined('ABSPATH')) {
   exit;
 }
 
+require_once __DIR__ . '/includes/members.php';
+require_once __DIR__ . '/includes/requests.php';
+
+define('DEMSADMIN_DEV_MODE', true);
+
 add_action('admin_menu', 'ccvadems_register_menu');
 add_action('admin_enqueue_scripts', 'ccvadems_load_assets');
-add_filter('script_loader_tag', 'ccvadems_script_module', 10, 3);
 
 function ccvadems_register_menu()
 {
@@ -27,17 +31,58 @@ function ccvadems_register_menu()
   );
 }
 
+function ccvadems_is_dev_mode()
+{
+  return DEMSADMIN_DEV_MODE &&
+    wp_parse_url(home_url(), PHP_URL_HOST) === 'ccvadems.local';
+}
+
 function ccvadems_render_page()
 {
+  $config = [
+    'apiUrl' => rest_url('demsadmin/v1/'),
+    'nonce' => wp_create_nonce('wp_rest')
+  ];
+
+  wp_print_inline_script_tag(
+    'window.demsAdmin = ' . wp_json_encode($config) . ';'
+  );
+
   echo '<div class="wrap">';
   echo '<div id="root"></div>';
   echo '</div>';
+
+  if (ccvadems_is_dev_mode()) {
+?>
+    <script type="module">
+      import RefreshRuntime from "http://localhost:5173/@react-refresh";
+
+      RefreshRuntime.injectIntoGlobalHook(window);
+
+      window.$RefreshReg$ = () => {};
+      window.$RefreshSig$ = () => (type) => type;
+
+      window.__vite_plugin_react_preamble_installed__ = true;
+    </script>
+
+    <script type="module"
+      src="http://localhost:5173/@vite/client">
+    </script>
+
+    <script type="module"
+      src="http://localhost:5173/src/main.jsx">
+    </script>
+<?php
+  }
 }
 
 function ccvadems_load_assets($hook)
 {
-
   if ($hook !== 'toplevel_page_ccvadems-admin') {
+    return;
+  }
+
+  if (ccvadems_is_dev_mode()) {
     return;
   }
 
@@ -48,23 +93,18 @@ function ccvadems_load_assets($hook)
     return;
   }
 
-  $manifest = json_decode(
-    file_get_contents($manifest_path),
-    true
-  );
-
+  $manifest = json_decode(file_get_contents($manifest_path), true);
   $entry = $manifest['index.html'] ?? null;
 
   if (!$entry) {
     return;
   }
 
-  wp_enqueue_script(
+  wp_enqueue_script_module(
     'ccvadems-react',
     $dist_url . $entry['file'],
     [],
-    null,
-    true
+    null
   );
 
   foreach ($entry['css'] ?? [] as $index => $css) {
@@ -75,14 +115,4 @@ function ccvadems_load_assets($hook)
       null
     );
   }
-}
-
-function ccvadems_script_module($tag, $handle, $src)
-{
-
-  if ($handle !== 'ccvadems-react') {
-    return $tag;
-  }
-
-  return '<script type="module" src="' . esc_url($src) . '"></script>';
 }
