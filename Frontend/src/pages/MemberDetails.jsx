@@ -15,8 +15,6 @@ import {
 } from "../storage/Strings.js";
 import { deleteMember, editMember } from "../storage/apicomms.js";
 
-import "./styles.css";
-
 import { Header } from "../components/Header.jsx";
 import { useEffect, useState } from "react";
 

@@ -1,10 +1,10 @@
 // Add member page
 export const pcategorycn = "text-center";
-export const categorycn = "flex flex-col w-50";
+export const categorycn = "flex flex-col w-50 min-w-0";
 export const addmembercn = "w-7/10 mx-auto text-center";
-export const inputcn = "mb-2 text-center bg-amber-100 m-1 block border-1 rounded-sm";
+export const inputcn = "w-full min-w-0 text-center bg-amber-100 block border-1 rounded-sm";
 export const hottipscn = "m-8 text-center";
-export const categoryinputs = "text-center border-2 m-1 rounded-sm";
+export const categoryinputs = "flex flex-col gap-2 p-1 text-center border-2 m-1 rounded-sm";
 export const selectcn = "block text-center place-self-center";
 export const formdiv = "flex justify-center";
 export const addmemberheadline = "text-center text-5xl font-bold m-6";
@@ -45,6 +45,11 @@ export const MemberDetailsSectionLabelCN = "text-2xl text-center underline";
 export const MemberDetailsOfficerChangeDivCN = "flex justify-center text-center";
 export const MemberDetailsDeleteButtonCN = "bg-red-500 p-1 rounded-sm border text-white";
 export const MemberDetailsEditButtonCN = "bg-blue-500 p-1 rounded-sm border text-white";
+
+// Make Request
+export const MakeRequestOfficerChangeDivCN = "flex min-w-0 justify-center text-center";
+export const MakeRequestCategoryInputs =
+  "flex flex-col gap-2 p-1 text-center border-2 m-1 rounded-sm";
 
 // View Requests
 export const NameSpan = "min-[900px]:w-[130px]  inline-block truncate m-1";

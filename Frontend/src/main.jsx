@@ -12,9 +12,23 @@ import { RequestDetails } from "./pages/RequestDetails.jsx";
 import { Inventory } from "./pages/Inventory.jsx";
 import { Welcome } from "./pages/Welcome.jsx";
 
-import "tailwindcss";
+import "./pages/fonts.css";
+import appStyles from "./pages/styles.css?inline";
 
-createRoot(document.getElementById("root")).render(
+const host = document.getElementById("root");
+
+const shadow = host.attachShadow({ mode: "open" });
+
+const stylesheet = document.createElement("style");
+stylesheet.textContent = appStyles;
+shadow.appendChild(stylesheet);
+
+const app = document.createElement("div");
+app.id = "react-app";
+
+shadow.appendChild(app);
+
+createRoot(app).render(
   <StrictMode>
     <FormProvider>
       <HashRouter>

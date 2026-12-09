@@ -14,7 +14,6 @@ import {
   ViewMembersPageCN,
   ViewMembersHeadlineh6CN
 } from "../storage/Strings.js";
-import "./styles.css";
 
 export function ViewMembers() {
   const [members, setMembers] = useState([]);

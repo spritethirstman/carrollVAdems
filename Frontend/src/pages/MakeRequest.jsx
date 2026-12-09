@@ -14,12 +14,11 @@ import {
   addmembercn,
   formdiv,
   submitbuttoncn,
-  MemberDetailsOfficerChangeDivCN
+  MemberDetailsOfficerChangeDivCN,
+  MakeRequestOfficerChangeDivCN
 } from "../storage/Strings.js";
 
 import { neighborhoods, requestitems } from "../storage/Arrays.js";
-
-import "./styles.css";
 
 import { Header } from "../components/Header.jsx";
 
@@ -134,7 +133,7 @@ export function MakeRequest() {
               />
             </InputContainer>
           </div>
-          <div className={MemberDetailsOfficerChangeDivCN}>
+          <div className={MakeRequestOfficerChangeDivCN}>
             <InputContainer heading="Join our mailing list?">
               <div className="flex">
                 {" "}

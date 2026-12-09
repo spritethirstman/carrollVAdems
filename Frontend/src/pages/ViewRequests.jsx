@@ -12,7 +12,6 @@ import {
   PhoneSpan,
   ViewMembersPageCN
 } from "../storage/Strings.js";
-import "./styles.css";
 
 export function ViewRequests() {
   const [requests, setRequests] = useState({

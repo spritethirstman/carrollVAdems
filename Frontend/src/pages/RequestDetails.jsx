@@ -21,8 +21,6 @@ import {
 
 import { neighborhoods, requestitems } from "../storage/Arrays.js";
 
-import "./styles.css";
-
 import { Header } from "../components/Header.jsx";
 
 export function RequestDetails() {

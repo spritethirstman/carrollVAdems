@@ -1,5 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap");
-@import "tailwindcss" important;
+@import "tailwindcss";
 
 /*
 VADEMS logo colors
@@ -9,42 +8,55 @@ DEMS #103255
 
 Gray text on bottom #747376
 */
-#root {
+
+@theme {
+  --font-sans: "Gabarito", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    --tw-border-style: solid;
+  }
+}
+
+:host {
+  display: block;
+}
+
+#react-app {
   font-family: "Gabarito", sans-serif;
   font-size: 16px;
   line-height: 1.5;
   color: black;
-}
-#root * {
-  font-family: inherit;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
 }
 
-.gabarito-500 > {
+#react-app::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/src/assets/oldcourthouse.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.2;
+  z-index: -1;
+}
+
+.gabarito-500 {
   font-family: "Gabarito", sans-serif;
   font-optical-sizing: auto;
   font-weight: 500;
   font-style: normal;
 }
 
-@theme {
-  --font-sans: "Gabarito", ui-sans-serif, system-ui, sans-serif;
-}
-
 .courthouse-bg {
   position: relative;
   isolation: isolate;
-}
-
-html::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("/src/assets/oldcourthouse.jpg");
-  background-size: stretch;
-  background-position: center;
-  background-repeat: no-repeat;
-  opacity: 0.2;
-  z-index: -1;
 }
 
 .navlink.is.active {
