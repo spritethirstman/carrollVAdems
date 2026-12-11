@@ -1,13 +1,13 @@
 // Add member page
 export const pcategorycn = "text-center";
-export const categorycn = "flex flex-col w-50 min-w-0";
+export const categorycn = "flex flex-col min-w-0";
 export const addmembercn = "w-7/10 mx-auto text-center";
-export const inputcn = "w-full min-w-0 text-center bg-amber-100 block border-1 rounded-sm";
+export const inputcn = "min-w-0 text-center bg-amber-100 block border-1 rounded-sm";
 export const hottipscn = "m-8 text-center";
 export const categoryinputs = "flex flex-col gap-2 p-1 text-center border-2 m-1 rounded-sm";
 export const selectcn = "block text-center place-self-center";
 export const formdiv = "flex justify-center";
-export const addmemberheadline = "text-center text-5xl font-bold m-6";
+export const addmemberheadline = "text-center font-bold text-5xl mb-6 ";
 export const submitbuttoncn = "border rounded-sm p-1 mt-2";
 export const labelcn = "";
 
@@ -26,14 +26,15 @@ export const StreetSpan =
   "min-[900px]:w-[130px] min-[1000px]:w-[150px] min-[1200px]:w-[175px] min-[1400px]:w-[200px] min-[1600px]:w-[250px] inline-block truncate m-1";
 export const CitySpan = " w-[110px] inline-block truncate m-1";
 export const ZipSpan = "w-[50px] inline-block truncate m-1";
-export const PhoneSpan = "min-[900px]:w-[130px]  inline-block truncate m-1";
+export const PhoneSpan = "min-[900px]:w-[110px]  inline-block truncate m-1";
 export const EmailSpan =
   "min-[900px]:w-[130px] min-[1000px]:w-[150px] min-[1200px]:w-[175px] min-[1400px]:w-[200px] min-[1600px]:w-[250px] inline-block truncate m-1";
 export const OTitleSpan =
   "min-[900px]:w-[130px] min-[1000px]:w-[150px] min-[1200px]:w-[175px] min-[1400px]:w-[200px] min-[1600px]:w-[250px] inline-block truncate m-1";
 export const ViewMembersOfficerCN = "text-blue-500";
-export const ViewMembersHeadlineh6CN = "text-center";
+export const ViewMembersHeadlineh6CN = "text-center place-items-center";
 export const ViewMembersLinkEditButtonCN = "inline-block border rounded self-center ";
+export const ViewMembersSearchBoxCN = "min-w-0 text-center bg-amber-100 block border-1 rounded-sm";
 
 // Member Details
 export const MemberDetailsDivCN =
@@ -46,10 +47,19 @@ export const MemberDetailsOfficerChangeDivCN = "flex justify-center text-center"
 export const MemberDetailsDeleteButtonCN = "bg-red-500 p-1 rounded-sm border text-white";
 export const MemberDetailsEditButtonCN = "bg-blue-500 p-1 rounded-sm border text-white";
 
-// Make Request
-export const MakeRequestOfficerChangeDivCN = "flex min-w-0 justify-center text-center";
-export const MakeRequestCategoryInputs =
-  "flex flex-col gap-2 p-1 text-center border-2 m-1 rounded-sm";
+// Make Request page
+export const MakeRequestMainCN = "w-7/10 mx-auto text-center";
+export const MakeRequestHeadlineCN = "text-center text-5xl font-bold m-6";
+export const MakeRequestFormRowCN = "flex justify-center gap-2";
+export const MakeRequestSecondRowCN = "flex justify-center gap-2 mt-2";
+export const MakeRequestCategoryCN = "flex flex-col w-50 min-w-0";
+export const MakeRequestCategoryHeadingCN = "text-center mb-1";
+export const MakeRequestCategoryInputs = "flex flex-col gap-2 p-1 text-center border-2 rounded-sm";
+export const MakeRequestMailingListCN = "flex flex-col gap-2 p-2 border-2 rounded-sm";
+export const MakeRequestRadioRowCN = "flex items-center gap-2";
+export const MakeRequestSelectCN = "block w-full min-w-0 text-center border-1 rounded-sm";
+export const MakeRequestTextareaCN = "w-full min-w-0 p-1";
+export const MakeRequestSubmitButtonCN = "border rounded-sm p-1 mt-4";
 
 // View Requests
 export const NameSpan = "min-[900px]:w-[130px]  inline-block truncate m-1";

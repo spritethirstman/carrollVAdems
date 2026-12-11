@@ -45,7 +45,7 @@ export function MemberDetails() {
         ...prev,
         details: { detailsPage: true, editing: false, deletion: false }
       }));
-      navigate("/viewmembers");
+      navigate("/");
       resetMember();
       window.alert("Edits successful!");
     } catch (err) {
@@ -62,7 +62,8 @@ export function MemberDetails() {
     const almost = confirm("Really Delete?!");
     if (almost) {
       const response = await deleteMember(memberid);
-      navigate("/viewmembers");
+      resetMember();
+      navigate("/");
     } else {
       setAdminData(prev => ({
         ...prev,
@@ -159,10 +160,12 @@ export function MemberDetails() {
           </div>
 
           <button
-            className={editing ? submitbuttoncn + " bg-blue-500 text-white" : submitbuttoncn}
+            className={
+              editing || hasChanges ? submitbuttoncn + " bg-blue-500 text-white" : submitbuttoncn
+            }
             onClick={handleEdit}
           >
-            Edit Member
+            {editing || hasChanges ? "Editing..." : "Edit Member"}
           </button>
 
           <button className={MemberDetailsDeleteButtonCN} onClick={handleDelete}>
@@ -170,7 +173,9 @@ export function MemberDetails() {
           </button>
           {hasChanges && (
             <button
-              className={editing ? submitbuttoncn + " bg-blue-500 text-white" : submitbuttoncn}
+              className={
+                editing || hasChanges ? submitbuttoncn + " bg-blue-500 text-white" : submitbuttoncn
+              }
               onClick={confirmEdits}
             >
               Confirm Changes
@@ -178,7 +183,7 @@ export function MemberDetails() {
           )}
 
           <p>{deletion ? "Really Delete?!" : ""}</p>
-          <p>{editing ? "Editing..." : ""}</p>
+          <p></p>
         </form>
       </main>
     </>

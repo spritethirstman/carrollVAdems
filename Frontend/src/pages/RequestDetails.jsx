@@ -54,7 +54,7 @@ export function RequestDetails() {
     e.preventDefault();
     try {
       const result = await updateRequest(request);
-      navigate("/viewmembers");
+      navigate("/");
     } catch (error) {
       console.log("handleEdit requestdetails.jsx catch");
     }
@@ -64,7 +64,7 @@ export function RequestDetails() {
     const queuedRequest = {
       ...request,
       queued: true,
-      queuedby: "WPuser"
+      queuedby: window.demsAdmin.currentUser
     };
     setAdminData(prev => ({
       ...prev,
@@ -77,7 +77,7 @@ export function RequestDetails() {
     const filledRequest = {
       ...request,
       filled: true,
-      filledby: "WPuser"
+      filledby: window.demsAdmin.currentUser
     };
     try {
       setAdminData(prev => ({
@@ -96,7 +96,7 @@ export function RequestDetails() {
     const canceledRequest = {
       ...request,
       canceled: true,
-      canceledby: "WPuser"
+      canceledby: window.demsAdmin.currentUser
     };
 
     if (adminnotes === "") {
@@ -187,7 +187,7 @@ export function RequestDetails() {
     <>
       <Header />
       <main className={addmembercn}>
-        <h1 className={addmemberheadline + error && " text-red-500"}>
+        <h1 className={addmemberheadline + (error && " text-red-500")}>
           {error && message}
           {loading && message}
           {!loading && !error && "Request Details"}

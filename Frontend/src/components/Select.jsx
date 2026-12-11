@@ -1,32 +1,22 @@
-import { neighborhoods } from "../storage/Arrays.js";
 import { labelcn, selectcn } from "../storage/Strings.js";
 import { useState } from "react";
 import { CapFirstLetter } from "../storage/helpers.js";
-import { useLocation, useParams } from "react-router-dom";
 import useForm from "../storage/FormContext.jsx";
 
-export default function Select({ labelnm, children, onChange, request, member, label }) {
+export default function Select({
+  labelnm,
+  children,
+  onChange,
+  request,
+  member,
+  label,
+  className = selectcn
+}) {
   const [isActive, setIsActive] = useState(false);
-  const { pathname } = useLocation();
-
-  const { id } = useParams();
   const { adminData } = useForm();
-  const { details } = adminData;
-  const { detailsPage } = details;
+  const { detailsPage } = adminData.details;
 
-  let value;
-
-  if (pathname === `/requestdetails${id}`) {
-    value = adminData[substate][labelnm];
-  }
-
-  let valueLevelOne = "";
-  if (member) {
-    valueLevelOne = "members";
-  }
-  if (request) {
-    valueLevelOne = "request";
-  }
+  const valueLevelOne = request ? "request" : member ? "member" : null;
 
   return (
     <>
@@ -35,8 +25,11 @@ export default function Select({ labelnm, children, onChange, request, member, l
           {CapFirstLetter(labelnm)}
         </label>
       )}
+
       <select
-        className={selectcn}
+        id={labelnm}
+        name={labelnm}
+        className={className}
         size={isActive ? 10 : 1}
         onFocus={() => setIsActive(true)}
         onChange={e => {
@@ -44,7 +37,7 @@ export default function Select({ labelnm, children, onChange, request, member, l
           onChange(e);
         }}
         onBlur={() => setIsActive(false)}
-        value={adminData[valueLevelOne][labelnm]}
+        value={adminData[valueLevelOne]?.[labelnm] ?? ""}
         disabled={detailsPage}
       >
         {children}

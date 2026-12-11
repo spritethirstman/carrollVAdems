@@ -11,24 +11,31 @@ import { sendMember } from "../storage/apicomms.js";
 import { addmemberheadline, addmembercn, formdiv, submitbuttoncn } from "../storage/Strings.js";
 
 import { Header } from "../components/Header.jsx";
+import { validateSubmit } from "../storage/validation.js";
 
 export function AddMember() {
   const [submitStatus, setSubmitStatus] = useState("");
-  const { adminData, resetMember } = useForm();
+  const { adminData, resetMember, handleAppChange, setAdminData } = useForm();
+  const [validationErrors, setValidationErrors] = useState({});
   const { member } = adminData;
   const { phone } = member;
-  console.log(phone);
 
   const navigate = useNavigate();
 
   async function handleSubmit(e) {
     e.preventDefault();
+    const errors = validateSubmit(member);
+    setValidationErrors(errors);
+    if (Object.keys(errors).length > 0) {
+      setSubmitStatus("Please correct the highlighted fields.");
+      console.log("abortion");
+      return;
+    }
     setSubmitStatus("Submitting...");
     try {
       const result = await sendMember(member);
-      console.log(result);
       resetMember();
-      navigate("/viewmembers");
+      navigate("/");
       setSubmitStatus("Member successfully added!");
     } catch (error) {
       console.error(error);
@@ -36,40 +43,79 @@ export function AddMember() {
     }
   }
 
+  useEffect(() => {
+    setAdminData(prev => ({
+      ...prev,
+      details: { ...prev.details, detailsPage: false, editing: false, deletion: false }
+    }));
+  }, []);
+
   return (
     <>
       <Header />
       <main className={addmembercn}>
-        <h1 className={addmemberheadline}>Add Member</h1>
+        <h1
+          className={
+            addmemberheadline + (window.innerWidth < 900 ? " text-2xl m-2" : " text-5xl m-6")
+          }
+        >
+          Add Member
+        </h1>
         <form onSubmit={handleSubmit}>
-          <div className={formdiv}>
+          <div className={formdiv + (window.innerWidth < 900 ? " flex-col" : "")}>
             <InputContainer heading="Name">
-              <Input labelnm="fname" placeholder="Uncle" autocomplete="given-name" />
-              <Input labelnm="lname" placeholder="Sam" autocomplete="family-name" />
+              <Input
+                labelnm="fname"
+                placeholder="Uncle"
+                autoComplete="given-name"
+                error={validationErrors.fname}
+              />
+              <Input
+                labelnm="lname"
+                placeholder="Sam"
+                autoComplete="family-name"
+                error={validationErrors.lname}
+              />
             </InputContainer>
             <InputContainer heading="Address">
               <Input
                 labelnm="street"
                 placeholder="1600 Pennsylvania"
-                autocomplete="street-address"
+                autoComplete="street-address"
+                error={validationErrors.street}
               />
-              <Input labelnm="city" placeholder="Washington" autocomplete="address-level2" />
-              <Input labelnm="zip" placeholder="20500" type="text" inputmode="numeric" />
+              <Input
+                labelnm="city"
+                placeholder="City ONLY, no state"
+                autoComplete="address-level2"
+                error={validationErrors.city}
+              />
+              <Input
+                labelnm="zip"
+                placeholder="20500"
+                type="text"
+                inputMode="numeric"
+                maxLength="5"
+                error={validationErrors.zip}
+                autoComplete="postal-code"
+              />
             </InputContainer>
             <InputContainer heading="Contact">
               <Input
                 type="tel"
                 labelnm="phone"
                 placeholder="10 digits"
-                autocomplete="tel"
-                inputmode="tel"
+                autoComplete="tel"
+                inputMode="tel"
+                error={validationErrors.phone}
               />
               <Input
                 type="email"
                 labelnm="email"
                 placeholder="user@domain.ext"
-                autocomplete="email"
+                autoComplete="email"
                 inputmode="email"
+                error={validationErrors.email}
               />
             </InputContainer>
           </div>

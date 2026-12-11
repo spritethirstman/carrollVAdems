@@ -15,11 +15,11 @@ export function Header() {
               </NavLink>
             </li>
             <li>
-              <NavLink to="/viewmembers" className={navlinkcn}>
+              <NavLink to="/" className={navlinkcn}>
                 Members
               </NavLink>
             </li>
-            <li>
+            {/* <li>
               <NavLink to="/inventory" className={navlinkcn}>
                 Inventory
               </NavLink>
@@ -34,7 +34,7 @@ export function Header() {
               <NavLink to="/makerequest" className={navlinkcn}>
                 Make Request
               </NavLink>
-            </li>
+            </li> */}
           </ul>
         </nav>
         <Techtips />

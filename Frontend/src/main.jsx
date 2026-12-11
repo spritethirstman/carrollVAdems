@@ -33,13 +33,14 @@ createRoot(app).render(
     <FormProvider>
       <HashRouter>
         <Routes>
-          <Route path="/viewmembers" element={<ViewMembers />} />
+          {/* <Route path="/viewmembers" element={<ViewMembers />} /> */}
           <Route path="/addmember" element={<AddMember />} />
-          <Route path="/" element={<ViewRequests />} />
-          <Route path="/makerequest" element={<MakeRequest />} />
           <Route path="/memberdetails/:id" element={<MemberDetails />} />
+          <Route path="/" element={<ViewMembers />} />
+          {/* <Route path="/" element={<ViewRequests />} />
+          <Route path="/makerequest" element={<MakeRequest />} />
           <Route path="/requestdetails/:id" element={<RequestDetails />} />
-          <Route path="/inventory" element={<Inventory />} />
+          <Route path="/inventory" element={<Inventory />} /> */}
         </Routes>
       </HashRouter>
     </FormProvider>

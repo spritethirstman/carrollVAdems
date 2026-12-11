@@ -22,7 +22,7 @@ function ccvadems_register_menu()
 {
   add_menu_page(
     'CCVA Dems Administration',
-    'CCVA Dems',
+    'Members',
     'manage_options',
     'ccvadems-admin',
     'ccvadems_render_page',
@@ -41,7 +41,8 @@ function ccvadems_render_page()
 {
   $config = [
     'apiUrl' => rest_url('demsadmin/v1/'),
-    'nonce' => wp_create_nonce('wp_rest')
+    'nonce' => wp_create_nonce('wp_rest'),
+    'currentUser' => wp_get_current_user()->display_name
   ];
 
   wp_print_inline_script_tag(

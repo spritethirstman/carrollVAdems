@@ -10,14 +10,19 @@ import Select from "../components/Select.jsx";
 import { makeRequest } from "../storage/apicomms.js";
 
 import {
-  addmemberheadline,
-  addmembercn,
-  formdiv,
-  submitbuttoncn,
-  MemberDetailsOfficerChangeDivCN,
-  MakeRequestOfficerChangeDivCN
+  MakeRequestMainCN,
+  MakeRequestHeadlineCN,
+  MakeRequestFormRowCN,
+  MakeRequestSecondRowCN,
+  MakeRequestCategoryCN,
+  MakeRequestCategoryHeadingCN,
+  MakeRequestCategoryInputs,
+  MakeRequestMailingListCN,
+  MakeRequestRadioRowCN,
+  MakeRequestSelectCN,
+  MakeRequestTextareaCN,
+  MakeRequestSubmitButtonCN
 } from "../storage/Strings.js";
-
 import { neighborhoods, requestitems } from "../storage/Arrays.js";
 
 import { Header } from "../components/Header.jsx";
@@ -26,6 +31,12 @@ export function MakeRequest() {
   const { adminData, setAdminData, resetRequest } = useForm();
   const { member, request } = adminData;
   const { mailinglist } = request;
+
+  const containerProps = {
+    containerCN: MakeRequestCategoryCN,
+    headingCN: MakeRequestCategoryHeadingCN,
+    inputsCN: MakeRequestCategoryInputs
+  };
 
   const navigate = useNavigate();
 
@@ -88,35 +99,42 @@ export function MakeRequest() {
 
   return (
     <>
+      // estimated traffic flow
       <Header />
-      <main className={addmembercn}>
-        <h1 className={addmemberheadline}>Make Request</h1>
+      <main className={MakeRequestMainCN}>
+        <h1 className={MakeRequestHeadlineCN}>Make Request</h1>
+
         <form onSubmit={handleSubmit}>
-          <div className={formdiv}>
-            <InputContainer heading="Name">
+          <div className={MakeRequestFormRowCN}>
+            <InputContainer heading="Name" {...containerProps}>
               <Input labelnm="fname" placeholder="Uncle" autocomplete="given-name" />
+
               <Input labelnm="lname" placeholder="Sam" autocomplete="family-name" />
             </InputContainer>
-            <InputContainer heading="Address & Neighborhood">
+
+            <InputContainer heading="Address" {...containerProps}>
               <Input
                 labelnm="street"
                 placeholder="1600 Pennsylvania"
                 autocomplete="street-address"
               />
+
               <Input labelnm="city" placeholder="Washington" autocomplete="address-level2" />
-              <Select className="w-full" onChange={setHood} request labelnm="hood">
-                <option className="w-full">------Please Select------</option>
-                {neighborhoods.map(hood => {
-                  return (
-                    <option value={hood} key={hood}>
-                      {hood}
-                    </option>
-                  );
-                })}
+
+              <Select className={MakeRequestSelectCN} onChange={setHood} request labelnm="hood">
+                <option>Please Select</option>
+
+                {neighborhoods.map(hood => (
+                  <option value={hood} key={hood}>
+                    {hood}
+                  </option>
+                ))}
               </Select>
+
               <Input labelnm="zip" placeholder="20500" type="text" inputmode="numeric" />
             </InputContainer>
-            <InputContainer heading="Contact">
+
+            <InputContainer heading="Contact" {...containerProps}>
               <Input
                 type="tel"
                 labelnm="phone"
@@ -124,6 +142,7 @@ export function MakeRequest() {
                 autocomplete="tel"
                 inputmode="tel"
               />
+
               <Input
                 type="email"
                 labelnm="email"
@@ -133,38 +152,52 @@ export function MakeRequest() {
               />
             </InputContainer>
           </div>
-          <div className={MakeRequestOfficerChangeDivCN}>
-            <InputContainer heading="Join our mailing list?">
-              <div className="flex">
-                {" "}
-                <label htmlFor="mailinglist-yes" className="px-2">
-                  <p className={mailinglist ? "text-blue-500" : ""}>Yes</p>
+
+          <div className={MakeRequestSecondRowCN}>
+            <InputContainer
+              heading="Join our mailing list?"
+              {...containerProps}
+              inputsCN={MakeRequestMailingListCN}
+            >
+              <div className={MakeRequestRadioRowCN}>
+                <label htmlFor="mailinglist-yes" className={mailinglist ? "text-blue-500" : ""}>
+                  Yes
                 </label>
+
                 <input
+                  id="mailinglist-yes"
+                  name="mailinglist"
                   type="radio"
-                  className="mx-1"
                   value="true"
                   checked={mailinglist}
                   onChange={mailinglistTrue}
                 />
               </div>
 
-              <div className="flex">
-                <label htmlFor="mailinglist-no" className="px-2">
-                  <p className={mailinglist ? "" : "text-blue-500"}>No</p>
+              <div className={MakeRequestRadioRowCN}>
+                <label htmlFor="mailinglist-no" className={!mailinglist ? "text-blue-500" : ""}>
+                  No
                 </label>
+
                 <input
-                  className="mx-1"
+                  id="mailinglist-no"
+                  name="mailinglist"
                   type="radio"
                   value="false"
                   checked={!mailinglist}
                   onChange={mailinglistFalse}
                 />
               </div>
-            </InputContainer>{" "}
-            <InputContainer heading="Request">
-              <Select className="w-full" onChange={setRequest} request>
-                <option className="w-full">------Please Select------</option>
+            </InputContainer>
+
+            <InputContainer heading="Request" {...containerProps}>
+              <Select
+                className={MakeRequestSelectCN}
+                onChange={setRequest}
+                request
+                labelnm="requested"
+              >
+                <option>Please Select</option>
 
                 {requestitems.map(request => (
                   <option value={request} key={request}>
@@ -173,11 +206,16 @@ export function MakeRequest() {
                 ))}
               </Select>
             </InputContainer>
-            <InputContainer heading="Notes (optional)">
-              <textarea placeholder="Anything extra you'd like us to know." />
+
+            <InputContainer heading="Notes (optional)" {...containerProps}>
+              <textarea
+                className={MakeRequestTextareaCN}
+                placeholder="Anything extra you'd like us to know."
+              />
             </InputContainer>
           </div>
-          <button className={submitbuttoncn} type="submit">
+
+          <button className={MakeRequestSubmitButtonCN} type="submit">
             Submit Request
           </button>
         </form>

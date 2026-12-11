@@ -12,11 +12,34 @@ import {
   PhoneSpan,
   EmailSpan,
   ViewMembersPageCN,
-  ViewMembersHeadlineh6CN
+  ViewMembersHeadlineh6CN,
+  ViewMembersSearchBoxCN
 } from "../storage/Strings.js";
 
 export function ViewMembers() {
   const [members, setMembers] = useState([]);
+  const [status, setStatus] = useState({
+    message: "Loading...",
+    loading: true,
+    error: false,
+    searchTerm: ""
+  });
+
+  const { message, loading, error, searchTerm } = status;
+
+  function onSearchChange(e) {
+    setStatus(prev => ({
+      ...prev,
+      searchTerm: e.target.value
+    }));
+  }
+  const searchResults = members.filter(member => {
+    const fullName = `${member.fname} ${member.lname}`;
+    const normalizedName = fullName.toLowerCase();
+    const normalizedSearch = searchTerm.toLowerCase().trim();
+
+    return normalizedName.includes(normalizedSearch);
+  });
 
   useEffect(() => {
     async function getMembers() {
@@ -27,6 +50,13 @@ export function ViewMembers() {
             "X-WP-Nonce": window.demsAdmin.nonce
           }
         });
+        if (response) {
+          setStatus(prev => ({
+            ...prev,
+            loading: false,
+            message: "Officers are blue."
+          }));
+        }
 
         if (!response.ok) {
           throw new Error("Failed to fetch members");
@@ -36,6 +66,11 @@ export function ViewMembers() {
         setMembers(data);
       } catch (error) {
         console.log("useEffect get members error");
+        setStatus(prev => ({
+          error: true,
+          message: "Database error.",
+          loading: false
+        }));
       }
     }
 
@@ -45,19 +80,31 @@ export function ViewMembers() {
   return (
     <>
       <Header />
-      <h6 className={ViewMembersHeadlineh6CN}>Officers are blue.</h6>
+      <h6 className={ViewMembersHeadlineh6CN}>
+        {!loading && (
+          <>
+            <input
+              className={ViewMembersSearchBoxCN}
+              placeholder="Search Members"
+              value={searchTerm}
+              onChange={e => onSearchChange(e)}
+            />
+          </>
+        )}
+        {message}
+      </h6>
       <div className="flex justify-center">
         {" "}
         <div className={ViewMembersPageCN}>
-          <span className={LnameSpan}>Last</span>
           <span className={FnameSpan}>First</span>
+          <span className={LnameSpan}>Last</span>
           <span className={StreetSpan}>Street</span>
           <span className={CitySpan}>City</span>
           <span className={ZipSpan}>ZIP</span>
           <span className={PhoneSpan}>Phone</span>
           <span className={EmailSpan}>Email</span>
           <ul>
-            {members.map(member => (
+            {searchResults.map(member => (
               <SingleMember members={members} key={member.memberid} member={member} />
             ))}
           </ul>
